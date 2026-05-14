@@ -4,7 +4,7 @@
 
 目标不是无脑复刻，而是训练测量类题工程能力：读题、拆指标、做方案、控风险、写固件、做测试、写报告和复盘。
 
-当前阶段先完成拆题、方案、测试计划，再做硬件和固件。
+当前阶段已完成 P0/P1/P2 的文档级基本闭环，下一步进入 P3 V0 软件 Mock。
 
 ## 目录说明
 
@@ -17,7 +17,23 @@
 
 ## 下一步任务
 
-1. 对题目图片进行 OCR 或提供题目文字。
-2. 用 `skills/problem_parser/SKILL.md` 完善 `docs/problem_spec.md` 和 `docs/scoring_matrix.md`。
-3. 用 `skills/scheme_designer/SKILL.md` 生成三套方案。
-4. 根据方案更新 `docs/risk_register.md` 和 `docs/test_plan.md`。
+当前状态以 `docs/project_status.md` 和 `docs/next_actions.md` 为准。
+
+- P0 读题与评分表：文档级基本完成，未表示工程实物验证。
+- P1 三套方案设计：文档级基本完成。
+- P2 硬件框图与通道表：文档级基本完成，未实物验证。
+- 下一步：P3 V0 软件 Mock。
+
+P3 只做：
+
+- 菜单和状态机。
+- “双端检测”“单端检测”界面。
+- 串口日志字段。
+- mock 数据。
+- 5s 超时框架。
+
+P3 不做：
+
+- 不接真实硬件。
+- 不做 30MHz 衰减。
+- 不重做 P0/P1/P2，除非用户明确要求审查或重做。
