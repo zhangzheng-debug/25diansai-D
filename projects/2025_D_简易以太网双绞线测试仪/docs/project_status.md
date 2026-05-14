@@ -4,9 +4,11 @@
 
 ## 当前项目阶段
 
-当前阶段：P2 硬件框图与通道表基本完成。
+当前阶段：P3 V0 软件 Mock 准备阶段，V0 Mock 接口收口已完成（文档级）。
 
-下一步应进入：P3 V0 软件 Mock。
+当前证据等级：E2 文档完成。已有 V0 mock 计划和固件接口契约，但尚未创建固件工程、未编译、未运行、未接真实硬件。
+
+下一步：在用户确认允许后，才创建最小 firmware mock 工程。
 
 判断依据：
 
@@ -14,11 +16,12 @@
 - P1 三套方案设计已由 `scheme_design.md` 和 `design_decisions.md` 基本完成。
 - P2 已形成 `hardware_block_diagram.md`、`rj45_pin_and_pairs.md`、`measurement_channel_table.md`。
 - P2 仍需后续实物选型和原理图审查，但 P3 V0 Mock 可以先按抽象接口推进。
+- P3 已形成 `v0_mock_plan.md` 和 `firmware_interface_contract.md`，当前只完成文档级接口收口。
 
 ## Agent OS 辅助能力
 
 - `prompt_generator` 已可用：当下一步需求模糊时，可先生成阶段执行、调试纠错、审查验收或复盘学习提示词。
-- 使用 prompt_generator 不改变当前工程阶段；当前阶段仍为 P2。
+- 使用 prompt_generator 不改变当前工程阶段；当前工程阶段以本文件“当前项目阶段”为准。
 - prompt_generator 必须读取本文件，避免重复 P0/P1。
 
 ## 已完成阶段
@@ -33,7 +36,7 @@
 
 | 阶段 | 当前目标 | 产物 |
 | --- | --- | --- |
-| P3 V0 软件 Mock | 不接真实硬件，先跑通按键、双端/单端界面、状态机、日志和 mock 测量结果 | V0 mock 计划、接口约定、最小固件 mock |
+| P3 V0 软件 Mock | 不接真实硬件，先完成状态机、mock 场景、显示字段、日志字段和接口边界收口；下一步再写最小固件 mock | `v0_mock_plan.md`、`firmware_interface_contract.md`、后续最小固件 mock |
 
 ## 下一阶段
 
@@ -60,8 +63,9 @@
 ## 当前阻塞点
 
 - 尚未确定实际 MCU、显示屏、按键、电源和 RJ45 座型号。
-- 尚未写 V0 mock 的状态机、显示内容和 mock 数据表。
-- 尚未确认 P3 使用的开发板、显示屏和串口日志接口。
+- V0 mock 的状态机、显示字段、日志字段和 mock 场景已文档化，但尚未写固件代码。
+- 尚未确认 P3 使用的开发板、显示屏、工具链和串口日志实现方式。
+- 尚未创建最小 firmware mock 工程，不能写成 E3/E4。
 - 低阻测量后续仍需在 P6 前确认采用继电器、模拟开关还是手动跳线验证路径。
 - 高频 30MHz 衰减仍是隔离冲分项，不应进入 P2 基础链路。
 
@@ -80,9 +84,9 @@
 
 下一次应做：
 
-1. 创建 `docs/v0_mock_plan.md`，定义双端/单端 mock 状态机、显示内容和日志字段。
-2. 创建或更新固件目录说明，明确 V0 mock 的模块边界。
-3. 在用户明确允许写代码后，才开始实现 P3 最小 mock 固件。
+1. 先由用户确认是否允许创建最小 firmware mock 工程。
+2. 若允许写代码，使用 `firmware_builder` 按 `v0_mock_plan.md` 和 `firmware_interface_contract.md` 实现最小 V0 mock。
+3. 若不允许写代码，只做 P3 文档审查，不推进 V1 线序检测。
 
 ## 禁止重复规则
 
